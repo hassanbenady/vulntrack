@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Schéma XSD d'un rapport de scan de vulnérabilités (VulnTrack).
+  Il valide la structure ET les valeurs (types et restrictions) :
+    - cve   : motif CVE-AAAA-NNNN...
+    - cvss  : décimal entre 0.0 et 10.0
+    - ip    : adresse IPv4
+    - port  : entier entre 1 et 65535
+    - scanner : énumération
+    - date  : xs:date
+    - unicité : une IP par hôte, un CVE par hôte
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="unqualified">
+
+  <xs:simpleType name="CveType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="CVE-\d{4}-\d{4,}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="CvssType">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="0.0"/>
+      <xs:maxInclusive value="10.0"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="Ipv4Type">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="PortType">
+    <xs:restriction base="xs:int">
+      <xs:minInclusive value="1"/>
+      <xs:maxInclusive value="65535"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ScannerType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="OpenVAS"/>
+      <xs:enumeration value="Nessus"/>
+      <xs:enumeration value="Nmap"/>
+      <xs:enumeration value="Autre"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="HostnameType">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+      <xs:maxLength value="100"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="FindingType">
+    <xs:attribute name="cve" type="CveType" use="required"/>
+    <xs:attribute name="cvss" type="CvssType" use="required"/>
+    <xs:attribute name="port" type="PortType" use="required"/>
+  </xs:complexType>
+
+  <xs:element name="scanReport">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="host" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="finding" type="FindingType" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+            <xs:attribute name="ip" type="Ipv4Type" use="required"/>
+            <xs:attribute name="hostname" type="HostnameType" use="required"/>
+          </xs:complexType>
+          <!-- un CVE ne peut apparaître qu'une fois par hôte -->
+          <xs:unique name="uniqueCvePerHost">
+            <xs:selector xpath="finding"/>
+            <xs:field xpath="@cve"/>
+          </xs:unique>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="scanner" type="ScannerType" use="required"/>
+      <xs:attribute name="date" type="xs:date" use="required"/>
+    </xs:complexType>
+    <!-- une adresse IP ne peut apparaître qu'une fois dans le rapport -->
+    <xs:unique name="uniqueHostIp">
+      <xs:selector xpath="host"/>
+      <xs:field xpath="@ip"/>
+    </xs:unique>
+  </xs:element>
+
+</xs:schema>

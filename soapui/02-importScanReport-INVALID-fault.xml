@@ -1,0 +1,15 @@
+<!-- Chaque erreur viole le XSD : le service répond par un SOAP Fault (code INVALID_INPUT) -->
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:soap="http://soap.vulntrack.fss.tn/">
+  <soapenv:Header/>
+  <soapenv:Body>
+    <soap:importScanReport>
+      <report scanner="Metasploit" date="2026-12-01">
+        <host ip="999.1.1.1" hostname="web01">
+          <finding cve="CVE-24-1" cvss="9.8" port="443"/>
+          <finding cve="CVE-2024-3094" cvss="11.5" port="80"/>
+          <finding cve="CVE-2021-44228" cvss="10.0" port="70000"/>
+        </host>
+      </report>
+    </soap:importScanReport>
+  </soapenv:Body>
+</soapenv:Envelope>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd"
+             version="3.0">
+  <persistence-unit name="vulntrack" transaction-type="RESOURCE_LOCAL">
+    <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+    <class>tn.fss.vulntrack.model.Asset</class>
+    <class>tn.fss.vulntrack.model.Vulnerability</class>
+    <class>tn.fss.vulntrack.model.Finding</class>
+    <class>tn.fss.vulntrack.model.Ticket</class>
+    <exclude-unlisted-classes>true</exclude-unlisted-classes>
+    <properties>
+      <!-- URL, utilisateur et mot de passe sont surchargés par Db.java (variables d'environnement) -->
+      <property name="jakarta.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
+      <!-- Le schéma est créé par database/schema.sql, Hibernate ne le modifie pas -->
+      <property name="hibernate.hbm2ddl.auto" value="none"/>
+      <property name="hibernate.show_sql" value="false"/>
+      <property name="hibernate.connection.pool_size" value="10"/>
+    </properties>
+  </persistence-unit>
+</persistence>

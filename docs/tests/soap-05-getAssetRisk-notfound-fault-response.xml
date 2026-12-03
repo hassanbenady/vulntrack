@@ -1,0 +1,16 @@
+<!-- 05-getAssetRisk-notfound-fault : HTTP 500 -->
+<?xml version="1.0" encoding="UTF-8"?>
+<S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/">
+  <S:Body>
+    <S:Fault xmlns:ns4="http://www.w3.org/2003/05/soap-envelope">
+      <faultcode>S:Server</faultcode>
+      <faultstring>Aucun actif avec l'adresse IP 192.168.1.250</faultstring>
+      <detail>
+        <ns2:VulnTrackFault xmlns:ns2="http://soap.vulntrack.fss.tn/">
+          <code>NOT_FOUND</code>
+          <message>Aucun actif avec l'adresse IP 192.168.1.250</message>
+        </ns2:VulnTrackFault>
+      </detail>
+    </S:Fault>
+  </S:Body>
+</S:Envelope>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Rapport de scan INVALIDE : chaque ligne viole une contrainte du XSD -->
+<scanReport scanner="Metasploit" date="2026-12-01">
+  <host ip="999.1.1.1" hostname="web01">
+    <finding cve="CVE-24-1" cvss="9.8" port="443"/>
+    <finding cve="CVE-2024-3094" cvss="11.5" port="80"/>
+    <finding cve="CVE-2021-44228" cvss="10.0" port="70000"/>
+  </host>
+</scanReport>

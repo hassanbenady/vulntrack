@@ -1,0 +1,26 @@
+<!-- 02-importScanReport-INVALID-fault : HTTP 500 -->
+<?xml version="1.0" encoding="UTF-8"?>
+<S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/">
+  <S:Body>
+    <S:Fault xmlns:ns4="http://www.w3.org/2003/05/soap-envelope">
+      <faultcode>S:Server</faultcode>
+      <faultstring>Rapport de scan invalide (10 erreur(s))</faultstring>
+      <detail>
+        <ns2:VulnTrackFault xmlns:ns2="http://soap.vulntrack.fss.tn/">
+          <code>INVALID_INPUT</code>
+          <details>cvc-enumeration-valid: Value 'Metasploit' is not facet-valid with respect to enumeration '[OpenVAS, Nessus, Nmap, Autre]'. It must be a value from the enumeration.</details>
+          <details>cvc-attribute.3: The value 'Metasploit' of attribute 'scanner' on element 'scanReport' is not valid with respect to its type, 'ScannerType'.</details>
+          <details>cvc-pattern-valid: Value '999.1.1.1' is not facet-valid with respect to pattern '((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])' for type 'Ipv4Type'.</details>
+          <details>cvc-attribute.3: The value '999.1.1.1' of attribute 'ip' on element 'host' is not valid with respect to its type, 'Ipv4Type'.</details>
+          <details>cvc-pattern-valid: Value 'CVE-24-1' is not facet-valid with respect to pattern 'CVE-\d{4}-\d{4,}' for type 'CveType'.</details>
+          <details>cvc-attribute.3: The value 'CVE-24-1' of attribute 'cve' on element 'finding' is not valid with respect to its type, 'CveType'.</details>
+          <details>cvc-maxInclusive-valid: Value '11.5' is not facet-valid with respect to maxInclusive '10.0' for type 'CvssType'.</details>
+          <details>cvc-attribute.3: The value '11.5' of attribute 'cvss' on element 'finding' is not valid with respect to its type, 'CvssType'.</details>
+          <details>cvc-maxInclusive-valid: Value '70000' is not facet-valid with respect to maxInclusive '65535' for type 'PortType'.</details>
+          <details>cvc-attribute.3: The value '70000' of attribute 'port' on element 'finding' is not valid with respect to its type, 'PortType'.</details>
+          <message>Rapport de scan invalide (10 erreur(s))</message>
+        </ns2:VulnTrackFault>
+      </detail>
+    </S:Fault>
+  </S:Body>
+</S:Envelope>

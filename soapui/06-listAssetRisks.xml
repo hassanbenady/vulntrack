@@ -1,0 +1,6 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:soap="http://soap.vulntrack.fss.tn/">
+  <soapenv:Header/>
+  <soapenv:Body>
+    <soap:listAssetRisks/>
+  </soapenv:Body>
+</soapenv:Envelope>

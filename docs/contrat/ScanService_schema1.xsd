@@ -1,0 +1,128 @@
+<?xml version='1.0' encoding='UTF-8'?><!-- Published by XML-WS Runtime (https://github.com/eclipse-ee4j/metro-jax-ws). Runtime's version is XML-WS Runtime 4.0.2 git-revision#0264419. --><xs:schema xmlns:tns="http://soap.vulntrack.fss.tn/" xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0" targetNamespace="http://soap.vulntrack.fss.tn/">
+
+<xs:element name="VulnTrackFault" nillable="true" type="tns:faultInfo"/>
+
+<xs:element name="getAssetRisk" type="tns:getAssetRisk"/>
+
+<xs:element name="getAssetRiskResponse" type="tns:getAssetRiskResponse"/>
+
+<xs:element name="importScanReport" type="tns:importScanReport"/>
+
+<xs:element name="importScanReportResponse" type="tns:importScanReportResponse"/>
+
+<xs:element name="listAssetRisks" type="tns:listAssetRisks"/>
+
+<xs:element name="listAssetRisksResponse" type="tns:listAssetRisksResponse"/>
+
+<xs:element name="scanReport" type="tns:scanReport"/>
+
+<xs:element name="validateReport" type="tns:validateReport"/>
+
+<xs:element name="validateReportResponse" type="tns:validateReportResponse"/>
+
+<xs:complexType name="validateReport">
+<xs:sequence>
+<xs:element name="xml" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="validateReportResponse">
+<xs:sequence>
+<xs:element name="result" type="tns:validationResult" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="validationResult">
+<xs:sequence>
+<xs:element name="errors" type="xs:string" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+<xs:element name="valid" type="xs:boolean"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="listAssetRisks">
+<xs:sequence/>
+</xs:complexType>
+
+<xs:complexType name="listAssetRisksResponse">
+<xs:sequence>
+<xs:element name="risks" type="tns:assetRisk" minOccurs="0" maxOccurs="unbounded"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="assetRisk">
+<xs:sequence>
+<xs:element name="activeFindings" type="xs:int"/>
+<xs:element name="assetId" type="xs:long" minOccurs="0"/>
+<xs:element name="criticality" type="xs:string" minOccurs="0"/>
+<xs:element name="hostname" type="xs:string" minOccurs="0"/>
+<xs:element name="ip" type="xs:string" minOccurs="0"/>
+<xs:element name="level" type="xs:string" minOccurs="0"/>
+<xs:element name="riskScore" type="xs:double"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="faultInfo">
+<xs:sequence>
+<xs:element name="code" type="xs:string" minOccurs="0"/>
+<xs:element name="details" type="xs:string" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+<xs:element name="message" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="importScanReport">
+<xs:sequence>
+<xs:element name="report" type="tns:scanReport" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="scanReport">
+<xs:sequence>
+<xs:element name="host" type="tns:host" minOccurs="0" maxOccurs="unbounded"/>
+</xs:sequence>
+<xs:attribute name="scanner" type="xs:string" use="required"/>
+<xs:attribute name="date" type="xs:string" use="required"/>
+</xs:complexType>
+
+<xs:complexType name="host">
+<xs:sequence>
+<xs:element name="finding" type="tns:finding" minOccurs="0" maxOccurs="unbounded"/>
+</xs:sequence>
+<xs:attribute name="ip" type="xs:string" use="required"/>
+<xs:attribute name="hostname" type="xs:string" use="required"/>
+</xs:complexType>
+
+<xs:complexType name="finding">
+<xs:sequence/>
+<xs:attribute name="cve" type="xs:string" use="required"/>
+<xs:attribute name="cvss" type="xs:double" use="required"/>
+<xs:attribute name="port" type="xs:int" use="required"/>
+</xs:complexType>
+
+<xs:complexType name="importScanReportResponse">
+<xs:sequence>
+<xs:element name="summary" type="tns:importSummary" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="importSummary">
+<xs:sequence>
+<xs:element name="duplicates" type="xs:int"/>
+<xs:element name="hosts" type="xs:int"/>
+<xs:element name="newAssets" type="xs:int"/>
+<xs:element name="newFindings" type="xs:int"/>
+<xs:element name="newVulnerabilities" type="xs:int"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="getAssetRisk">
+<xs:sequence>
+<xs:element name="ip" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="getAssetRiskResponse">
+<xs:sequence>
+<xs:element name="risk" type="tns:assetRisk" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+</xs:schema>

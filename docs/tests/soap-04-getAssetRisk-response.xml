@@ -1,0 +1,17 @@
+<!-- 04-getAssetRisk : HTTP 200 -->
+<?xml version="1.0" encoding="UTF-8"?>
+<S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/">
+  <S:Body>
+    <ns2:getAssetRiskResponse xmlns:ns2="http://soap.vulntrack.fss.tn/">
+      <risk>
+        <activeFindings>7</activeFindings>
+        <assetId>1</assetId>
+        <criticality>HIGH</criticality>
+        <hostname>web01</hostname>
+        <ip>192.168.1.10</ip>
+        <level>CRITICAL</level>
+        <riskScore>119.0</riskScore>
+      </risk>
+    </ns2:getAssetRiskResponse>
+  </S:Body>
+</S:Envelope>

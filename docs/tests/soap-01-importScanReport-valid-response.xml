@@ -1,0 +1,15 @@
+<!-- 01-importScanReport-valid : HTTP 200 -->
+<?xml version="1.0" encoding="UTF-8"?>
+<S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/">
+  <S:Body>
+    <ns2:importScanReportResponse xmlns:ns2="http://soap.vulntrack.fss.tn/">
+      <summary>
+        <duplicates>1</duplicates>
+        <hosts>2</hosts>
+        <newAssets>1</newAssets>
+        <newFindings>3</newFindings>
+        <newVulnerabilities>0</newVulnerabilities>
+      </summary>
+    </ns2:importScanReportResponse>
+  </S:Body>
+</S:Envelope>

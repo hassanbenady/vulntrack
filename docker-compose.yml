@@ -1,0 +1,14 @@
+# Base MySQL prête à l'emploi (optionnel si MySQL est déjà installé) :
+#   docker compose up -d
+# Le script database/schema.sql est exécuté automatiquement au premier démarrage.
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: vulntrack-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro

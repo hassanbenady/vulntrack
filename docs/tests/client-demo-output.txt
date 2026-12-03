@@ -1,0 +1,16 @@
+== REST : statistiques
+actifs=7 vulnérabilités=24 constats=20 à traiter=15
+par sévérité : {LOW=0, MEDIUM=3, HIGH=10, CRITICAL=7}
+== REST : erreur 404
+premier actif : web01 (192.168.1.10)
+HTTP 404 : Actif introuvable : 999999
+== SOAP : validateReport (document invalide)
+valide = false
+  - ligne 1, colonne 45 : cvc-enumeration-valid: Value 'Foo' is not facet-valid with respect to enumeration '[OpenVAS, Nessus, Nmap, Autre]'. It must be a value from the enumeration.
+  - ligne 1, colonne 45 : cvc-attribute.3: The value 'Foo' of attribute 'scanner' on element 'scanReport' is not valid with respect to its type, 'ScannerType'.
+== SOAP : getAssetRisk
+web01 score=81.4 niveau=CRITICAL
+== SOAP : Fault (adresse inconnue)
+SOAP Fault [NOT_FOUND] : Aucun actif avec l'adresse IP 192.168.1.250
+== SOAP : importScanReport (JAXB : XML -> objets -> XML)
+hôtes=1 nouveaux constats=1 doublons=0

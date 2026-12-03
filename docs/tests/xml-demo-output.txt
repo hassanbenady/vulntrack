@@ -1,0 +1,28 @@
+=== 1) Document VALIDE : scan-report.xml
+bien formé : oui (élément racine <scanReport>)
+conforme au XSD : OUI
+
+=== 2) Document INVALIDE : scan-report-invalid.xml
+bien formé : oui (mais il viole le schéma)
+conforme au XSD : NON (10 erreur(s))
+  - ligne 3 : cvc-enumeration-valid: Value 'Metasploit' is not facet-valid with respect to enumeration '[OpenVAS, Nessus, Nmap, Autre]'. It must be a value from the enumeration.
+  - ligne 3 : cvc-attribute.3: The value 'Metasploit' of attribute 'scanner' on element 'scanReport' is not valid with respect to its type, 'ScannerType'.
+  - ligne 4 : cvc-pattern-valid: Value '999.1.1.1' is not facet-valid with respect to pattern '((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])' for type 'Ipv4Type'.
+  - ligne 4 : cvc-attribute.3: The value '999.1.1.1' of attribute 'ip' on element 'host' is not valid with respect to its type, 'Ipv4Type'.
+  - ligne 5 : cvc-pattern-valid: Value 'CVE-24-1' is not facet-valid with respect to pattern 'CVE-\d{4}-\d{4,}' for type 'CveType'.
+  - ligne 5 : cvc-attribute.3: The value 'CVE-24-1' of attribute 'cve' on element 'finding' is not valid with respect to its type, 'CveType'.
+  - ligne 6 : cvc-maxInclusive-valid: Value '11.5' is not facet-valid with respect to maxInclusive '10.0' for type 'CvssType'.
+  - ligne 6 : cvc-attribute.3: The value '11.5' of attribute 'cvss' on element 'finding' is not valid with respect to its type, 'CvssType'.
+  - ligne 7 : cvc-maxInclusive-valid: Value '70000' is not facet-valid with respect to maxInclusive '65535' for type 'PortType'.
+  - ligne 7 : cvc-attribute.3: The value '70000' of attribute 'port' on element 'finding' is not valid with respect to its type, 'PortType'.
+
+=== 3) Requêtes XPath sur scan-report.xml
+nombre total de constats                   count(//finding)                                 -> 6
+CVSS moyen                                 sum(//finding/@cvss) div count(//finding)        -> 8.55
+CVE critiques (CVSS >= 9)                  //finding[@cvss >= 9]/@cve                       -> [CVE-2024-3094, CVE-2021-44228]
+CVE de la machine 192.168.1.10             //host[@ip='192.168.1.10']/finding/@cve          -> [CVE-2024-3094, CVE-2023-4863, CVE-2021-44228]
+machines ayant un constat CVSS > 7         //host[finding[@cvss > 7]]/@hostname             -> [web01, db01, print-server]
+machines avec plusieurs constats           //host[count(finding) > 1]/@hostname             -> [web01, db01]
+machines sans aucun constat                //host[not(finding)]/@hostname                   -> [test-vm]
+machines exposant le port 22 (SSH)         //finding[@port=22]/../@hostname                 -> [db01]
+scanner et date du rapport                 /scanReport/@*                                   -> [2026-12-01, OpenVAS]

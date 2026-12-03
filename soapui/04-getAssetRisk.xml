@@ -1,0 +1,8 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:soap="http://soap.vulntrack.fss.tn/">
+  <soapenv:Header/>
+  <soapenv:Body>
+    <soap:getAssetRisk>
+      <ip>192.168.1.10</ip>
+    </soap:getAssetRisk>
+  </soapenv:Body>
+</soapenv:Envelope>

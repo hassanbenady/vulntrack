@@ -1,0 +1,17 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:soap="http://soap.vulntrack.fss.tn/">
+  <soapenv:Header/>
+  <soapenv:Body>
+    <soap:importScanReport>
+      <report scanner="OpenVAS" date="2026-12-01">
+        <host ip="192.168.1.10" hostname="web01">
+          <finding cve="CVE-2024-3094" cvss="10.0" port="443"/>
+          <finding cve="CVE-2023-4863" cvss="8.8" port="80"/>
+          <finding cve="CVE-2021-44228" cvss="10.0" port="8080"/>
+        </host>
+        <host ip="192.168.1.77" hostname="print-server">
+          <finding cve="CVE-2021-34527" cvss="8.8" port="445"/>
+        </host>
+      </report>
+    </soap:importScanReport>
+  </soapenv:Body>
+</soapenv:Envelope>

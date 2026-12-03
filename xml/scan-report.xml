@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Rapport de scan VALIDE (conforme à scan-report.xsd) -->
+<scanReport scanner="OpenVAS" date="2026-12-01">
+  <host ip="192.168.1.10" hostname="web01">
+    <finding cve="CVE-2024-3094" cvss="10.0" port="443"/>
+    <finding cve="CVE-2023-4863" cvss="8.8" port="80"/>
+    <finding cve="CVE-2021-44228" cvss="10.0" port="8080"/>
+  </host>
+  <host ip="192.168.1.20" hostname="db01">
+    <finding cve="CVE-2021-3156" cvss="7.8" port="22"/>
+    <finding cve="CVE-2023-48795" cvss="5.9" port="22"/>
+  </host>
+  <host ip="192.168.1.77" hostname="print-server">
+    <finding cve="CVE-2021-34527" cvss="8.8" port="445"/>
+  </host>
+  <host ip="192.168.1.99" hostname="test-vm"/>
+</scanReport>

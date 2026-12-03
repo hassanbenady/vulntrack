@@ -1,0 +1,15 @@
+<!-- 03-validateReport : HTTP 200 -->
+<?xml version="1.0" encoding="UTF-8"?>
+<S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/">
+  <S:Body>
+    <ns2:validateReportResponse xmlns:ns2="http://soap.vulntrack.fss.tn/">
+      <result>
+        <errors>ligne 3, colonne 53 : cvc-pattern-valid: Value 'CVE-2023-99' is not facet-valid with respect to pattern 'CVE-\d{4}-\d{4,}' for type 'CveType'.</errors>
+        <errors>ligne 3, colonne 53 : cvc-attribute.3: The value 'CVE-2023-99' of attribute 'cve' on element 'finding' is not valid with respect to its type, 'CveType'.</errors>
+        <errors>ligne 3, colonne 53 : cvc-maxInclusive-valid: Value '12' is not facet-valid with respect to maxInclusive '10.0' for type 'CvssType'.</errors>
+        <errors>ligne 3, colonne 53 : cvc-attribute.3: The value '12' of attribute 'cvss' on element 'finding' is not valid with respect to its type, 'CvssType'.</errors>
+        <valid>false</valid>
+      </result>
+    </ns2:validateReportResponse>
+  </S:Body>
+</S:Envelope>

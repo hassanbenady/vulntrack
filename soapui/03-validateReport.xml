@@ -1,0 +1,13 @@
+<!-- Validation d'un document XML (texte) par rapport au XSD, sans enregistrement -->
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:soap="http://soap.vulntrack.fss.tn/">
+  <soapenv:Header/>
+  <soapenv:Body>
+    <soap:validateReport>
+      <xml><![CDATA[<scanReport scanner="Nessus" date="2026-12-01">
+  <host ip="10.0.0.5" hostname="srv-test">
+    <finding cve="CVE-2023-99" cvss="12" port="22"/>
+  </host>
+</scanReport>]]></xml>
+    </soap:validateReport>
+  </soapenv:Body>
+</soapenv:Envelope>
